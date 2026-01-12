@@ -1,22 +1,19 @@
-
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Search, Filter, LayoutDashboard, User, MessageSquare, FileUser } from 'lucide-react';
-import { Sidebar } from './components/Sidebar';
-import { PostCard } from './components/PostCard';
-import { Background3D } from './components/Background3D';
-import { CreatePostModal } from './components/CreatePostModal';
-import { ProfileView } from './components/ProfileView';
-import { VirtualCVView } from './components/VirtualCVView';
-import { UserProfile, Post } from './types';
+import { Sidebar } from './components/Sidebar.jsx';
+import { PostCard } from './components/PostCard.jsx';
+import { CreatePostModal } from './components/CreatePostModal.jsx';
+import { ProfileView } from './components/ProfileView.jsx';
+import { VirtualCVView } from './components/VirtualCVView.jsx';
 
-const currentUser: UserProfile = {
+const currentUser = {
   name: "Parmar Parth",
   role: "student",
   avatar: "https://picsum.photos/seed/parth/200"
 };
 
-const mockPosts: Post[] = [
+const mockPosts = [
   {
     id: "1",
     author: {
@@ -66,19 +63,18 @@ const mockPosts: Post[] = [
 
 const tabs = ["Trending", "Latest", "Following"];
 
-const App: React.FC = () => {
+const App = () => {
   const [activeTab, setActiveTab] = useState("Trending");
   const [activeView, setActiveView] = useState("posts");
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleNavigate = (id: string) => {
+  const handleNavigate = (id) => {
     setActiveView(id);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="min-h-screen">
-      <Background3D />
+    <div className="min-h-screen bg-slate-50">
       <Sidebar 
         user={currentUser} 
         activeView={activeView} 
@@ -121,7 +117,6 @@ const App: React.FC = () => {
                     className="h-1.5 w-32 bg-gradient-to-r from-orange-600 to-amber-400 rounded-full origin-left"
                   />
                 </header>
-
                 {/* Create Post Section */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -190,7 +185,6 @@ const App: React.FC = () => {
                 </div>
               </motion.div>
             )}
-
             {activeView === 'profile' && (
               <motion.div
                 key="profile-view"

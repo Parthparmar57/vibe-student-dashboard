@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -17,15 +16,14 @@ import {
   ShieldCheck,
   Edit3
 } from 'lucide-react';
-import { UserProfile, Internship } from '../types';
 
-const internships: Internship[] = [
+const internships = [
   { id: '1', company: 'Google', role: 'UX Intern', appliedDate: '2023-10-12', status: 'interview' },
   { id: '2', company: 'Adobe', role: 'Frontend Developer', appliedDate: '2023-11-01', status: 'task' },
   { id: '3', company: 'Netflix', role: 'Fullstack Intern', appliedDate: '2023-11-15', status: 'applied' }
 ];
 
-export const ProfileView: React.FC<{ user: UserProfile }> = ({ user }) => {
+export const ProfileView = ({ user }) => {
   const [step, setStep] = useState(1);
   const [showPassword, setShowPassword] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -179,7 +177,6 @@ export const ProfileView: React.FC<{ user: UserProfile }> = ({ user }) => {
           </AnimatePresence>
         </div>
       </section>
-
       {/* 3. Change Password Section */}
       <section className="bg-white/80 backdrop-blur-xl rounded-[2.5rem] md:rounded-[3rem] p-6 md:p-10 border border-white shadow-xl grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
         <div className="lg:col-span-1 space-y-4">
@@ -238,7 +235,6 @@ export const ProfileView: React.FC<{ user: UserProfile }> = ({ user }) => {
           </motion.button>
         </div>
       </section>
-
       {/* 4. Internship Tracker */}
       <section className="space-y-6">
         <div className="flex items-center justify-between">
@@ -289,7 +285,6 @@ export const ProfileView: React.FC<{ user: UserProfile }> = ({ user }) => {
                     <TrackerLine active={intern.status === 'offer'} orientation="horizontal" />
                     <TrackerStep label="Result" active={intern.status === 'offer'} complete={intern.status === 'offer'} pulse={intern.status === 'offer'} orientation="horizontal" />
                   </div>
-
                   {/* Mobile Vertical View */}
                   <div className="flex sm:hidden flex-col gap-0 pl-7 relative">
                     <div className="absolute left-[15px] top-4 bottom-4 w-0.5 bg-gray-100 -z-0" />
@@ -321,12 +316,6 @@ const TrackerStep = ({
   complete, 
   pulse, 
   orientation = "horizontal" 
-}: { 
-  label: string, 
-  active: boolean, 
-  complete: boolean, 
-  pulse?: boolean, 
-  orientation?: 'horizontal' | 'vertical' 
 }) => {
   if (orientation === 'horizontal') {
     return (
@@ -349,7 +338,7 @@ const TrackerStep = ({
   );
 };
 
-const TrackerLine = ({ active, orientation = "horizontal" }: { active: boolean, orientation?: 'horizontal' | 'vertical' }) => (
+const TrackerLine = ({ active, orientation = "horizontal" }) => (
   <div className={`flex-1 rounded-full overflow-hidden ${orientation === 'horizontal' ? 'h-1 bg-gray-50 mx-1' : 'w-1 bg-gray-50 my-1'}`}>
     <motion.div 
       initial={{ width: 0, height: 0 }}

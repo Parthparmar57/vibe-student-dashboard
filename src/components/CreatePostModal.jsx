@@ -1,14 +1,8 @@
-
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Plus, Image as ImageIcon, Send, ChevronDown } from 'lucide-react';
 
-interface CreatePostModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-}
-
-export const CreatePostModal: React.FC<CreatePostModalProps> = ({ isOpen, onClose }) => {
+export const CreatePostModal = ({ isOpen, onClose }) => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [tags, setTags] = useState("");

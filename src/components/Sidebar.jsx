@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { motion } from 'framer-motion';
 import { 
@@ -9,22 +8,15 @@ import {
   LogOut,
   ChevronRight
 } from 'lucide-react';
-import { MenuItem, UserProfile } from '../types';
 
-const menuItems: MenuItem[] = [
+const menuItems = [
   { id: 'posts', label: 'Community Posts', icon: MessageSquare },
   { id: 'taskmania', label: 'TaskMania', icon: LayoutDashboard },
   { id: 'profile', label: 'Profile', icon: User },
   { id: 'virtual-cv', label: 'Virtual CV', icon: FileUser },
 ];
 
-interface SidebarProps {
-  user: UserProfile;
-  activeView: string;
-  onNavigate: (id: string) => void;
-}
-
-export const Sidebar: React.FC<SidebarProps> = ({ user, activeView, onNavigate }) => {
+export const Sidebar = ({ user, activeView, onNavigate }) => {
   return (
     <aside className="fixed left-0 top-0 h-screen w-96 p-6 hidden lg:block z-50">
       <motion.div 

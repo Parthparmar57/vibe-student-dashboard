@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { motion } from 'framer-motion';
 import { 
@@ -19,9 +18,8 @@ import {
   Github,
   Linkedin
 } from 'lucide-react';
-import { UserProfile, Skill, Experience, Project } from '../types';
 
-const mockSkills: Skill[] = [
+const mockSkills = [
   { name: 'React.js', level: 'Advanced', score: 92, verified: true, category: 'Technical' },
   { name: 'TypeScript', level: 'Intermediate', score: 85, verified: true, category: 'Technical' },
   { name: 'Node.js', level: 'Intermediate', score: 78, verified: false, category: 'Technical' },
@@ -31,7 +29,7 @@ const mockSkills: Skill[] = [
   { name: 'Team Leadership', level: 'Advanced', score: 90, verified: true, category: 'Soft Skills' },
 ];
 
-const mockExperience: Experience[] = [
+const mockExperience = [
   {
     id: '1',
     company: 'TechFlow Systems',
@@ -52,7 +50,7 @@ const mockExperience: Experience[] = [
   }
 ];
 
-const mockProjects: Project[] = [
+const mockProjects = [
   {
     id: '1',
     title: 'EcoTrack Dashboard',
@@ -71,7 +69,7 @@ const mockProjects: Project[] = [
   }
 ];
 
-export const VirtualCVView: React.FC<{ user: UserProfile }> = ({ user }) => {
+export const VirtualCVView = ({ user }) => {
   return (
     <div className="space-y-12 pb-24">
       {/* 1. CV Header */}
@@ -97,7 +95,6 @@ export const VirtualCVView: React.FC<{ user: UserProfile }> = ({ user }) => {
               <ShieldCheck size={24} />
             </div>
           </div>
-
           <div className="flex-1 text-center md:text-left space-y-4">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
@@ -166,7 +163,6 @@ export const VirtualCVView: React.FC<{ user: UserProfile }> = ({ user }) => {
         <StatCard icon={Star} label="Mentor Rating" value="4.9" color="amber" />
         <StatCard icon={TrendingUp} label="Skill Index" value="8.4" color="orange" />
       </section>
-
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
         {/* 3. Skills Matrix */}
         <div className="lg:col-span-1 space-y-8">
@@ -252,7 +248,6 @@ export const VirtualCVView: React.FC<{ user: UserProfile }> = ({ user }) => {
               ))}
             </div>
           </div>
-
           {/* Projects Showcase */}
           <div className="space-y-6">
             <div className="flex items-center gap-3">
@@ -336,8 +331,8 @@ export const VirtualCVView: React.FC<{ user: UserProfile }> = ({ user }) => {
   );
 };
 
-const StatCard = ({ icon: Icon, label, value, color }: { icon: any, label: string, value: string, color: string }) => {
-  const colors: Record<string, string> = {
+const StatCard = ({ icon: Icon, label, value, color }) => {
+  const colors = {
     orange: 'bg-orange-50 text-orange-600',
     emerald: 'bg-emerald-50 text-emerald-600',
     amber: 'bg-amber-50 text-amber-600',
